@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ডায়াবেটিস পূর্বাভাস</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <style>
+      body {
+        background-color: #f8f9fa;
+      }
+      .navbar {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .form-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .result {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 5px;
+        margin-bottom: 1rem;
+      }
+      .form-label {
+        font-weight: 500;
+        color: #495057;
+      }
+      .btn-predict {
+        background-color: #0d6efd;
+        border: none;
+        padding: 0.8rem 2rem;
+        font-weight: 500;
+        margin-top: 1rem;
+      }
+      .btn-predict:hover {
+        background-color: #0b5ed7;
+      }
+      footer {
+        background-color: #f8f9fa;
+        padding: 1rem 0;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="/">ডায়াবেটিস পূর্বাভাস</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">হোম</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/predict_page">পূর্বাভাস দিন</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="form-container">
+        <h1 class="text-center text-primary mb-4">
+          ডায়াবেটিস পূর্বাভাস সিস্টেম
+        </h1>
+
+        {% if prediction_text %}
+        <div class="result text-center">
+          <p class="mb-0">{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+
+        <form
+          method="POST"
+          action="/predict"
+          class="needs-validation"
+          novalidate
+        >
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="Age" class="form-label">বয়স:</label>
+              <input
+                type="number"
+                class="form-control"
+                id="Age"
+                name="Age"
+                required
+              />
+            </div>
+            <div class="col-md-6">
+              <label for="Gender" class="form-label">লিঙ্গ:</label>
+              <select class="form-select" id="Gender" name="Gender" required>
+                <option value="Male">পুরুষ</option>
+                <option value="Female">মহিলা</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Polyuria" class="form-label"
+                >বারবার প্রস্রাব হওয়া:</label
+              >
+              <select
+                class="form-select"
+                id="Polyuria"
+                name="Polyuria"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Polydipsia" class="form-label"
+                >অতিরিক্ত তৃষ্ণা:</label
+              >
+              <select
+                class="form-select"
+                id="Polydipsia"
+                name="Polydipsia"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="sudden_weight_loss" class="form-label"
+                >হঠাৎ ওজন কমা:</label
+              >
+              <select
+                class="form-select"
+                id="sudden_weight_loss"
+                name="sudden_weight_loss"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="weakness" class="form-label">দুর্বলতা:</label>
+              <select
+                class="form-select"
+                id="weakness"
+                name="weakness"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Polyphagia" class="form-label"
+                >অতিরিক্ত ক্ষুধা:</label
+              >
+              <select
+                class="form-select"
+                id="Polyphagia"
+                name="Polyphagia"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="visual_blurring" class="form-label"
+                >দৃষ্টিশক্তি ঝাপসা হওয়া:</label
+              >
+              <select
+                class="form-select"
+                id="visual_blurring"
+                name="visual_blurring"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Itching" class="form-label">চুলকানি:</label>
+              <select class="form-select" id="Itching" name="Itching" required>
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Irritability" class="form-label"
+                >মেজাজ খিটখিটে হওয়া:</label
+              >
+              <select
+                class="form-select"
+                id="Irritability"
+                name="Irritability"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="delayed_healing" class="form-label"
+                >ক্ষত সেরে উঠতে দেরি হওয়া:</label
+              >
+              <select
+                class="form-select"
+                id="delayed_healing"
+                name="delayed_healing"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="partial_paresis" class="form-label"
+                >আংশিক প্যারেসিস:</label
+              >
+              <select
+                class="form-select"
+                id="partial_paresis"
+                name="partial_paresis"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="muscle_stiffness" class="form-label"
+                >মাংসপেশি শক্ত হয়ে যাওয়া:</label
+              >
+              <select
+                class="form-select"
+                id="muscle_stiffness"
+                name="muscle_stiffness"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Alopecia" class="form-label">চুল পড়া:</label>
+              <select
+                class="form-select"
+                id="Alopecia"
+                name="Alopecia"
+                required
+              >
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label for="Obesity" class="form-label">স্থূলতা:</label>
+              <select class="form-select" id="Obesity" name="Obesity" required>
+                <option value="Yes">হ্যাঁ</option>
+                <option value="No">না</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary btn-predict">
+              পূর্বাভাস দিন
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="bg-light">
+      <div class="container">
+        <p class="text-center text-muted mb-0">
+          ডায়াবেটিস পূর্বাভাস সিস্টেম দ্বারা চালিত
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Form validation script -->
+    <script>
+      (() => {
+        "use strict";
+        const forms = document.querySelectorAll(".needs-validation");
+        Array.from(forms).forEach((form) => {
+          form.addEventListener("submit", (event) => {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+            form.classList.add("was-validated");
+          });
+        });
+      })();
+
+      // Age validation
+      document.getElementById("Age").addEventListener("input", function () {
+        if (this.value <= 0) {
+          this.setCustomValidity("অনুগ্রহ করে সঠিক বয়স প্রদান করুন।");
+        } else {
+          this.setCustomValidity("");
+        }
+      });
+    </script>
+  </body>
+</html>

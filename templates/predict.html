@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>পূর্বাভাস পৃষ্ঠা</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <style>
+      body {
+        background-color: #f8f9fa;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .navbar {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .result-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+      }
+      .result {
+        padding: 2rem;
+        border-radius: 10px;
+        margin: 2rem 0;
+      }
+      .low-risk {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      .moderate-risk {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+      }
+      .high-risk {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      .home-button {
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+      .home-button:hover {
+        transform: translateY(-2px);
+      }
+      footer {
+        margin-top: auto;
+        padding: 1rem 0;
+        background-color: #f8f9fa;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="/">ডায়াবেটিস পূর্বাভাস</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">হোম</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/predict_page">পূর্বাভাস দিন</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="result-container">
+        <h1 class="text-center text-primary mb-4">
+          ডায়াবেটিস পূর্বাভাস ফলাফল
+        </h1>
+
+        {% if prediction_text %}
+        <div class="result text-center">
+          {% if "Low Risk" in prediction_text %}
+          <div class="result low-risk">
+            <h3 class="mb-0">{{ prediction_text }}</h3>
+          </div>
+          {% elif "Moderate Risk" in prediction_text %}
+          <div class="result moderate-risk">
+            <h3 class="mb-0">{{ prediction_text }}</h3>
+          </div>
+          {% elif "High Risk" in prediction_text %}
+          <div class="result high-risk">
+            <h3 class="mb-0">{{ prediction_text }}</h3>
+          </div>
+          {% else %}
+          <div class="result bg-light">
+            <h3 class="mb-0">{{ prediction_text }}</h3>
+          </div>
+          {% endif %}
+        </div>
+        {% else %}
+        <div class="alert alert-danger text-center" role="alert">
+          <p class="mb-0">ফলাফল পাওয়া যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</p>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+          <a href="/" class="btn btn-primary btn-lg home-button">
+            <i class="bi bi-house-door-fill me-2"></i>ব্যাক টু হোম
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-light">
+      <div class="container">
+        <p class="text-center text-muted mb-0">
+          ডায়াবেটিস পূর্বাভাস সিস্টেম দ্বারা চালিত
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
